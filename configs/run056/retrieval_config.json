@@ -1,0 +1,83 @@
+{
+  "bm25_index": "bm25-sudachi-c",
+  "dense_indexes": {
+    "ruri": {
+      "index": "ruri-v3-310m",
+      "embed": {
+        "model": "cl-nagoya/ruri-v3-310m",
+        "revision": "18b60fb8c2b9df296fb4212bb7d23ef94e579cd3",
+        "query_prefix": "検索クエリ: ",
+        "pooling": "mean",
+        "normalize": true,
+        "max_length": 8192,
+        "trust_remote_code": false
+      },
+      "index_embed": {
+        "model": "cl-nagoya/ruri-v3-310m",
+        "revision": "18b60fb8c2b9df296fb4212bb7d23ef94e579cd3",
+        "query_prefix": "検索クエリ: ",
+        "doc_prefix": "検索文書: ",
+        "pooling": "mean",
+        "normalize": true,
+        "max_length": 8192,
+        "trust_remote_code": false
+      }
+    },
+    "bge": {
+      "index": "bge-m3",
+      "embed": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "query_prefix": "",
+        "pooling": "cls",
+        "normalize": true,
+        "max_length": 8192,
+        "trust_remote_code": false
+      },
+      "index_embed": {
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "pooling": "cls",
+        "query_prefix": "",
+        "doc_prefix": "",
+        "max_length": 8192,
+        "normalize": true,
+        "trust_remote_code": false
+      }
+    }
+  },
+  "reranker": {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "kind": "cross_encoder",
+    "max_length": 1024,
+    "batch_size": 4
+  },
+  "params": {
+    "retrievers": [
+      "bm25",
+      "ruri",
+      "bge"
+    ],
+    "fusion": "rrf",
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75,
+    "retriever_top_k": {
+      "bm25": 100,
+      "ruri": 100,
+      "bge": 100
+    },
+    "rrf_k": 60,
+    "fused_top_k": 100,
+    "rerank_candidates": 100,
+    "context_top_k": 7
+  },
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.11.0+cu128",
+    "transformers": "5.13.1",
+    "vllm": "0.26.0+cu129",
+    "sudachipy": "0.6.11",
+    "gpu": "Tesla T4"
+  }
+}

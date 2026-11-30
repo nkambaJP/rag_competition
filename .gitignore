@@ -1,0 +1,11 @@
+# 質問・提出物は入れない
+**/questions.json
+**/submission.json
+raw/
+
+# 出力付きの notebook は入れない(出力を消したものだけ)
+*.ipynb
+!notebooks/*_stripped.ipynb
+
+__pycache__/
+*.pyc

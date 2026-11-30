@@ -1,0 +1,22 @@
+{
+  "generator": {
+    "model": "Ch1c4g0/qwen3.5-0.8b-llmcourse2026-gen025",
+    "revision": "fc2c32c9f8eae020891d28a8cd8693e2a5cae4cc",
+    "max_new_tokens": 128,
+    "temperature": 0.1,
+    "top_p": 1.0,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "max_model_len": 8192,
+    "gpu_memory_utilization": 0.5,
+    "dtype": "float16",
+    "enforce_eager": true,
+    "enable_thinking": false,
+    "use_structured_outputs": true,
+    "text_only": true
+  },
+  "seed": 42,
+  "batch_size": 10
+}

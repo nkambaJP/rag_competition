@@ -1,0 +1,41 @@
+{
+  "params": {
+    "data_dir": "/content/drive/MyDrive/LLM講座最終コンペ_ft/data_ft005",
+    "base_model": "BAAI/bge-reranker-v2-m3",
+    "base_revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "max_length": 512,
+    "n_neg_per_step": 7,
+    "batch_queries": 4,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "epochs": 2,
+    "seed": 42,
+    "n_train_examples": 1650,
+    "n_valid_examples": 177
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "loss": null,
+      "minutes": 0.0,
+      "mrr": 0.6529804983690956,
+      "hit1": 0.536723163841808
+    },
+    {
+      "epoch": 1,
+      "loss": 0.6801914086204514,
+      "minutes": 15.599632743994395,
+      "mrr": 0.8608137060679435,
+      "hit1": 0.7853107344632768
+    },
+    {
+      "epoch": 2,
+      "loss": 0.29523028205551055,
+      "minutes": 31.255023984114327,
+      "mrr": 0.8578491564932241,
+      "hit1": 0.7796610169491526
+    }
+  ],
+  "saved_epoch": 1
+}
